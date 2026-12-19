@@ -1,25 +1,8 @@
-# Licznik Tort do OBS
+# ROB RUN – LAMBO SPEEDRUN
 
-## Konfiguracja Firebase
-1. Utwórz projekt w Firebase Console.
-2. Dodaj aplikację internetową.
-3. Utwórz Realtime Database.
-4. Wklej konfigurację aplikacji do `assets/firebase-config.js`.
-5. W Realtime Database → Rules wklej zawartość `firebase-rules.json`.
+Istniejąca baza Firebase Realtime Database (licznik-tort), GitHub Pages, SDK Firebase 12.0.0. HUD ma 540 × 174 px, przezroczyste tło strony, bez animacji i bez cyklicznych zapisów do bazy. Dane speedrunu: speedrun/lambo. Panel loguje się przez Google. Reguły bazy należy ograniczyć do konta właściciela, a odczyt tego węzła udostępnić OBS. Stare dane counters pozostają osobno. Poprzedni kod: commit 2b35aad528c71b193d4a4f9756053cd938a0c31e.
 
-## Publikacja na GitHub Pages
-1. Utwórz repozytorium.
-2. Wgraj wszystkie pliki z paczki.
-3. Wejdź w Settings → Pages.
-4. Wybierz publikację z gałęzi `main`, katalog `/root`.
+- Panel: https://danielguziktft-cmyk.github.io/Tort/control.html
+- OBS: https://danielguziktft-cmyk.github.io/Tort/overlay.html
 
-## Adresy
-Panel:
-`https://LOGIN.github.io/REPO/control.html?room=tort`
-
-OBS:
-`https://LOGIN.github.io/REPO/overlay.html?room=tort`
-
-W OBS dodaj Źródło przeglądarki i ustaw 500 × 250.
-
-Parametr `room` musi być taki sam w panelu i overlayu. Dla prywatnego użycia zastosuj trudniejszą nazwę pokoju.
+Zatrzymanie czasu ustawia postęp na 100%. Start od wskazanego czasu wznawia pomiar. Reset wymaga potwierdzenia. Czas liczony lokalnie z offsetem serwera.
