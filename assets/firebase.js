@@ -15,5 +15,5 @@ export function formatTime(s){return [Math.floor(s/3600),Math.floor(s/60)%60,s%6
 export const change=(key,delta)=>runTransaction(stateRef,v=>{const s=normalize(v);s[key]=Math.max(0,Math.min(999999,s[key]+delta));return s;});
 export const assign=(key,value)=>runTransaction(stateRef,v=>({...normalize(v),[key]:value}));
 export const start=when=>runTransaction(stateRef,v=>({...normalize(v),startAt:Math.round(when),stopAt:0}));
-export const finish=()=>runTransaction(stateRef,v=>{const s=normalize(v);return s.startAt&&!s.stopAt?{...s,stopAt:Math.max(s.startAt,Math.round(now())),progress:100}:s;});
+export const finish=()=>runTransaction(stateRef,v=>{const s=normalize(v);return s.startAt<=now()&&s.startAt>0&&!s.stopAt?{...s,stopAt:Math.max(s.startAt,Math.round(now())),progress:100}:s;});
 export const reset=()=>set(stateRef,empty());
